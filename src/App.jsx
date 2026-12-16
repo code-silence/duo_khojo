@@ -1,0 +1,83 @@
+
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+
+import Home from './pages/Home';
+import { Login, Register } from './pages/Auth';
+import Dashboard from './pages/Dashboard';
+import AuthenticatedLayout from './components/layout/AuthenticatedLayout';
+import { AuthProvider, useAuth } from './context/AuthContext';
+
+function ProtectedRoute({ children }) {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return <div className="auth-loading">Loading...</div>;
+  }
+
+  return user ? (
+    <AuthenticatedLayout>{children}</AuthenticatedLayout>
+  ) : (
+    <Navigate to="/login" replace />
+  );
+}
+
+function ComingSoon({ title }) {
+  return (
+    <div className="dashboard-state">
+      <h2>{title}</h2>
+      <p>এই Section-এর কাজ শিগগিরই শুরু হবে।</p>
+    </div>
+  );
+}
+
+function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      {[
+        ['match', 'Match'],
+        ['requests', 'Duo Requests'],
+        ['bonds', 'My Duo Bonds'],
+        ['messages', 'Messages'],
+        ['profile', 'My Profile'],
+        ['game-profiles', 'Game Profiles'],
+      ].map(([path, title]) => (
+        <Route
+          key={path}
+          path={`/${path}`}
+          element={
+            <ProtectedRoute>
+              <ComingSoon title={title} />
+            </ProtectedRoute>
+          }
+        />
+      ))}
+
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
+    </BrowserRouter>
+  );
+}
+
+export default App;
