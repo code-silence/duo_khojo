@@ -23,30 +23,44 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     let unsubscribe = () => {};
+    let mounted = true;
 
     async function initializeAuth() {
       try {
-        const result = await getRedirectResult(auth);
-        console.log('Google Redirect Result:', result);
-console.log('Firebase Current User:', auth.currentUser);
-
-        if (result?.user) {
-          await ensureUserDocument(result.user);
-        }
+        await getRedirectResult(auth);
       } catch (error) {
         console.error('Google Sign-In Error:', error);
-        setAuthError(error.code || 'auth/unknown');
+
+        if (mounted) {
+          setAuthError(error.code || 'auth/unknown');
+        }
       }
 
-      unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+        if (!mounted) return;
+
         setUser(currentUser);
-        setLoading(false);
+
+        try {
+          if (currentUser) {
+            await ensureUserDocument(currentUser);
+          }
+        } catch (error) {
+          console.error('User Document Error:', error);
+        } finally {
+          if (mounted) {
+            setLoading(false);
+          }
+        }
       });
     }
 
     initializeAuth();
 
-    return () => unsubscribe();
+    return () => {
+      mounted = false;
+      unsubscribe();
+    };
   }, []);
 
   const value = {

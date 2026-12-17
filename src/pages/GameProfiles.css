@@ -1,0 +1,615 @@
+.game-profiles-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+}
+
+.game-profiles-header {
+  margin-bottom: var(--spacing-xl);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--spacing-lg);
+  transition: color var(--transition-fast);
+}
+
+.back-link:hover {
+  color: var(--color-primary);
+}
+
+.page-eyebrow {
+  display: block;
+  color: var(--color-accent);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-semibold);
+  letter-spacing: 1.5px;
+  margin-bottom: var(--spacing-xs);
+}
+
+.game-profiles-header h1 {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-bold);
+  margin-bottom: var(--spacing-xs);
+}
+
+.game-profiles-header p,
+.profiles-section-heading p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.profile-alert {
+  padding: 12px 15px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.profile-alert.error {
+  color: var(--color-danger);
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.profile-alert.success {
+  color: var(--color-success);
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+}
+
+.profiles-loading {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  color: var(--color-text-secondary);
+}
+
+.loading-spinner {
+  animation: profile-spin 1s linear infinite;
+}
+
+@keyframes profile-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.my-game-profiles,
+.add-game-profiles {
+  margin-top: var(--spacing-2xl);
+}
+
+.profiles-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-lg);
+}
+
+.profiles-section-heading h2 {
+  font-size: var(--font-size-xl);
+  margin-bottom: 2px;
+}
+
+.profiles-empty {
+  min-height: 230px;
+  padding: var(--spacing-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-secondary);
+}
+
+.profiles-empty > svg {
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-md);
+}
+
+.profiles-empty h3 {
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--spacing-xs);
+}
+
+.profiles-empty p {
+  font-size: var(--font-size-sm);
+}
+
+.profiles-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md);
+}
+
+.owned-profile-card {
+  min-width: 0;
+  padding: var(--spacing-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition:
+    border-color var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+.owned-profile-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.owned-profile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-lg);
+}
+
+.owned-game-icon,
+.available-game-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--color-accent);
+  background: rgba(139, 92, 246, 0.13);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: var(--radius-md);
+}
+
+.owned-profile-status {
+  color: var(--color-success);
+  background: rgba(34, 197, 94, 0.1);
+  padding: 5px 10px;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+}
+
+.owned-profile-info {
+  min-width: 0;
+}
+
+.owned-game-name {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.owned-profile-info h3 {
+  font-size: var(--font-size-xl);
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+.owned-profile-info p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.owned-rank {
+  display: inline-flex;
+  margin-top: var(--spacing-sm);
+  padding: 5px 11px;
+  color: var(--color-accent);
+  background: rgba(139, 92, 246, 0.12);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-semibold);
+}
+
+.owned-profile-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.profile-edit-button,
+.profile-delete-button {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-medium);
+  transition: var(--transition-fast);
+}
+
+.profile-edit-button {
+  color: var(--color-text);
+}
+
+.profile-edit-button:hover {
+  border-color: var(--color-primary);
+  color: var(--color-accent);
+}
+
+.profile-delete-button {
+  color: var(--color-danger);
+}
+
+.profile-delete-button:hover {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: var(--color-danger);
+}
+
+.profile-delete-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.available-games-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-md);
+}
+
+.available-game-card {
+  min-width: 0;
+  min-height: 175px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  color: var(--color-text);
+  text-align: left;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: var(--transition-normal);
+}
+
+.available-game-card:hover {
+  border-color: var(--color-primary);
+  background: var(--color-surface-hover);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glow);
+}
+
+.available-game-card strong {
+  font-size: var(--font-size-base);
+}
+
+.available-game-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-accent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-semibold);
+}
+
+.all-games-created {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-md);
+  color: var(--color-success);
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+}
+
+/* Profile Form */
+
+.profile-form-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+  background: rgba(5, 5, 15, 0.82);
+  backdrop-filter: blur(7px);
+}
+
+.profile-form-modal {
+  width: 100%;
+  max-width: 590px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.profile-form-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.profile-form-header h2 {
+  font-size: var(--font-size-xl);
+}
+
+.profile-form-header p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.form-close-button {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.form-close-button:hover {
+  color: var(--color-text);
+  border-color: var(--color-primary);
+}
+
+.game-profile-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+}
+
+.form-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-field label {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-semibold);
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  font-size: var(--font-size-sm);
+  transition: border-color var(--transition-fast);
+}
+
+.form-field input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: var(--color-primary);
+}
+
+.form-field select option {
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.role-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.role-options button {
+  min-height: 36px;
+  padding: 0 12px;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  transition: var(--transition-fast);
+}
+
+.role-options button.selected {
+  color: white;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.form-field:has(.role-options),
+.profile-form-actions,
+.game-profile-form > .profile-alert {
+  grid-column: 1 / -1;
+}
+
+.profile-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.form-cancel-button,
+.form-save-button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-semibold);
+  transition: var(--transition-fast);
+}
+
+.form-cancel-button {
+  color: var(--color-text-secondary);
+  background: transparent;
+  border: 1px solid var(--color-border);
+}
+
+.form-cancel-button:hover {
+  color: var(--color-text);
+  border-color: var(--color-text-secondary);
+}
+
+.form-save-button {
+  color: white;
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.form-save-button:hover {
+  background: var(--color-primary-hover);
+}
+
+.form-save-button:disabled,
+.form-cancel-button:disabled,
+.form-close-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .game-profiles-page {
+    padding: var(--spacing-md);
+  }
+
+  .profiles-list {
+    grid-template-columns: 1fr;
+  }
+
+  .available-games-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .available-game-card {
+    min-height: 125px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-profiles-header h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .game-profile-form {
+    grid-template-columns: 1fr;
+    padding: var(--spacing-md);
+  }
+
+  .profile-form-header {
+    padding: var(--spacing-md);
+  }
+
+  .profile-form-header h2 {
+    font-size: var(--font-size-lg);
+  }
+
+  .form-field:has(.role-options),
+  .profile-form-actions,
+  .game-profile-form > .profile-alert {
+    grid-column: auto;
+  }
+
+  .profile-form-overlay {
+    padding: 8px;
+  }
+
+  .profile-form-modal {
+    max-height: 94vh;
+    border-radius: var(--radius-lg);
+  }
+
+  .owned-profile-actions {
+    flex-wrap: wrap;
+  }
+
+  .profile-edit-button,
+  .profile-delete-button {
+    flex: 1;
+  }
+}
+
+/* Additional form fields */
+
+.form-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-field textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  resize: vertical;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  transition: border-color var(--transition-fast);
+}
+
+.form-field textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+.form-field textarea:focus {
+  border-color: var(--color-primary);
+}
+
+.field-hint {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.role-options button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .form-field.full-width {
+    grid-column: auto;
+  }
+}
