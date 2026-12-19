@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard';
 import AuthenticatedLayout from './components/layout/AuthenticatedLayout';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import GameProfiles from './pages/GameProfiles';
+import Match from './pages/Match';
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
@@ -37,6 +38,14 @@ function AppRoutes() {
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route
+        path="/match"
+        element={
+          <ProtectedRoute>
+            <Match />
+          </ProtectedRoute>
+        }
+      />
 
       <Route
         path="/dashboard"
@@ -59,7 +68,6 @@ function AppRoutes() {
 
       {/* Coming Soon Pages */}
       {[
-        ['match', 'Match'],
         ['requests', 'Duo Requests'],
         ['bonds', 'My Duo Bonds'],
         ['messages', 'Messages'],

@@ -252,6 +252,9 @@ function GameProfiles() {
 
   function validateForm() {
     if (!form.gameUid.trim()) return 'Game UID লিখুন।';
+    if (form.game === 'mlbb' && !/^[0-9]+$/.test(form.gameUid)) {
+      return 'MLBB UID শুধুমাত্র সংখ্যা দিয়ে লিখুন।';
+    }
     if (!form.inGameUsername.trim()) return 'In-game Username লিখুন।';
     if (!form.bio.trim()) return 'আপনার Bio লিখুন।';
     if (!form.rank) return 'Current Rank নির্বাচন করুন।';
@@ -592,10 +595,17 @@ function GameProfiles() {
                 <input
                   id="gameUid"
                   type="text"
+                  inputMode={form.game === 'mlbb' ? 'numeric' : 'text'}
+                  pattern={form.game === 'mlbb' ? '[0-9]*' : undefined}
                   value={form.gameUid}
-                  onChange={(event) =>
-                    updateField('gameUid', event.target.value)
-                  }
+                  onChange={(event) => {
+                    const value = event.target.value;
+
+                    updateField(
+                      'gameUid',
+                      form.game === 'mlbb' ? value.replace(/[^0-9]/g, '') : value
+                    );
+                  }}
                   placeholder="আপনার Game UID লিখুন"
                   required
                 />
