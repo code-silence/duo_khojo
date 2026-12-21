@@ -1,7 +1,13 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { signOut } from 'firebase/auth';
+import {
+    collection,
+    onSnapshot,
+    query,
+    where,
+} from 'firebase/firestore';
 import {
     Gamepad2,
     House,
@@ -9,14 +15,12 @@ import {
     Users,
     MessageCircle,
     UserRound,
-    Settings,
     LogOut,
-    Menu,
     X,
     ChevronDown,
 } from 'lucide-react';
 
-import { auth } from '../../services/firebase';
+import { auth, db } from '../../services/firebase';
 import { useAuth } from '../../context/AuthContext';
 import './AuthenticatedLayout.css';
 
@@ -32,7 +36,34 @@ const navigation = [
 function AuthenticatedLayout({ children }) {
     const { user } = useAuth();
     const navigate = useNavigate();
+
     const [menuOpen, setMenuOpen] = useState(false);
+    const [hasPendingRequest, setHasPendingRequest] = useState(false);
+
+    useEffect(() => {
+        if (!user?.uid) {
+            setHasPendingRequest(false);
+            return;
+        }
+
+        const pendingRequestsQuery = query(
+            collection(db, 'duoRequests'),
+            where('receiverId', '==', user.uid),
+            where('status', '==', 'pending')
+        );
+
+        const unsubscribe = onSnapshot(
+            pendingRequestsQuery,
+            (snapshot) => {
+                setHasPendingRequest(!snapshot.empty);
+            },
+            (error) => {
+                console.error('Pending Request Notification Error:', error);
+            }
+        );
+
+        return unsubscribe;
+    }, [user?.uid]);
 
     async function handleLogout() {
         try {
@@ -68,6 +99,13 @@ function AuthenticatedLayout({ children }) {
                         >
                             <Icon size={19} />
                             <span>{label}</span>
+
+                            {label === 'Requests' && hasPendingRequest && (
+                                <span
+                                    className="request-notification-dot"
+                                    aria-label="Pending requests"
+                                />
+                            )}
                         </NavLink>
                     ))}
                 </nav>
@@ -131,7 +169,17 @@ function AuthenticatedLayout({ children }) {
                                 `mobile-nav-link ${isActive ? 'active' : ''}`
                             }
                         >
-                            <Icon size={20} />
+                            <span className="mobile-nav-icon">
+                                <Icon size={20} />
+
+                                {label === 'Requests' && hasPendingRequest && (
+                                    <span
+                                        className="request-notification-dot"
+                                        aria-label="Pending requests"
+                                    />
+                                )}
+                            </span>
+
                             <span>{label === 'Dashboard' ? 'Home' : label}</span>
                         </NavLink>
                     ))}

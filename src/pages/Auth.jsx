@@ -41,7 +41,7 @@ function getErrorMessage(error) {
   };
 
   if (error.code === 'permission-denied' ||
-      error.code === 'firestore/permission-denied') {
+    error.code === 'firestore/permission-denied') {
     return 'আপনার Profile সংরক্ষণ করা যায়নি। Firestore Rules পরীক্ষা করুন।';
   }
 
@@ -154,7 +154,7 @@ export function Login() {
       });
 
       const result = await signInWithPopup(auth, provider);
-await ensureUserDocument(result.user);
+      await ensureUserDocument(result.user);
     } catch (error) {
       console.error('Google Sign-In Error:', error);
       setStatus(getErrorMessage(error));

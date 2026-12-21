@@ -8,6 +8,7 @@ import AuthenticatedLayout from './components/layout/AuthenticatedLayout';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import GameProfiles from './pages/GameProfiles';
 import Match from './pages/Match';
+import Requests from './pages/Requests';
 
 function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
@@ -43,6 +44,14 @@ function AppRoutes() {
         element={
           <ProtectedRoute>
             <Match />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/requests"
+        element={
+          <ProtectedRoute>
+            <Requests />
           </ProtectedRoute>
         }
       />
