@@ -19,7 +19,6 @@ import {
   Sparkles,
   Zap,
   Check,
-  X,
   RefreshCw,
 } from 'lucide-react';
 

@@ -9,103 +9,68 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import GameProfiles from './pages/GameProfiles';
 import Match from './pages/Match';
 import Requests from './pages/Requests';
+import Bonds from './pages/Bonds';
+import Messages from './pages/Messages';
 
 function ProtectedRoute({ children }) {
-  const { user, loading } = useAuth();
+    const { user, loading } = useAuth();
 
-  if (loading) {
-    return <div className="auth-loading">Loading...</div>;
-  }
+    if (loading) {
+        return <div className="auth-loading">Loading...</div>;
+    }
 
-  return user ? (
-    <AuthenticatedLayout>{children}</AuthenticatedLayout>
-  ) : (
-    <Navigate to="/login" replace />
-  );
+    return user ? (
+        <AuthenticatedLayout>{children}</AuthenticatedLayout>
+    ) : (
+        <Navigate to="/login" replace />
+    );
 }
 
 function ComingSoon({ title }) {
-  return (
-    <div className="dashboard-state">
-      <h2>{title}</h2>
-      <p>এই Section-এর কাজ শিগগিরই শুরু হবে।</p>
-    </div>
-  );
+    return (
+        <div className="dashboard-state">
+            <h2>{title}</h2>
+            <p>এই Section-এর কাজ শিগগিরই শুরু হবে।</p>
+        </div>
+    );
 }
 
 function AppRoutes() {
-  return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-      <Route
-        path="/match"
-        element={
-          <ProtectedRoute>
-            <Match />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/requests"
-        element={
-          <ProtectedRoute>
-            <Requests />
-          </ProtectedRoute>
-        }
-      />
+    return (
+        <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
 
-      <Route
-        path="/dashboard"
-        element={
-          <ProtectedRoute>
-            <Dashboard />
-          </ProtectedRoute>
-        }
-      />
+            <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+            <Route path="/game-profiles" element={<ProtectedRoute><GameProfiles /></ProtectedRoute>} />
+            <Route path="/match" element={<ProtectedRoute><Match /></ProtectedRoute>} />
+            <Route path="/requests" element={<ProtectedRoute><Requests /></ProtectedRoute>} />
+            <Route path="/bonds" element={<ProtectedRoute><Bonds /></ProtectedRoute>} />
+            <Route path="/messages" element={<ProtectedRoute><Messages /></ProtectedRoute>} />
 
-      {/* Game Profiles */}
-      <Route
-        path="/game-profiles"
-        element={
-          <ProtectedRoute>
-            <GameProfiles />
-          </ProtectedRoute>
-        }
-      />
+            <Route
+                path="/profile"
+                element={
+                    <ProtectedRoute>
+                        <ComingSoon title="My Profile" />
+                    </ProtectedRoute>
+                }
+            />
 
-      {/* Coming Soon Pages */}
-      {[
-        ['requests', 'Duo Requests'],
-        ['bonds', 'My Duo Bonds'],
-        ['messages', 'Messages'],
-        ['profile', 'My Profile'],
-      ].map(([path, title]) => (
-        <Route
-          key={path}
-          path={`/${path}`}
-          element={
-            <ProtectedRoute>
-              <ComingSoon title={title} />
-            </ProtectedRoute>
-          }
-        />
-      ))}
-
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
-  );
+            <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+    );
 }
 
 function App() {
-  return (
-    <BrowserRouter>
-      <AuthProvider>
-        <AppRoutes />
-      </AuthProvider>
-    </BrowserRouter>
-  );
+    return (
+        <BrowserRouter>
+            <AuthProvider>
+                <AppRoutes />
+            </AuthProvider>
+        </BrowserRouter>
+    );
 }
 
 export default App;

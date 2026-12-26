@@ -34,8 +34,8 @@ function getErrorMessage(error) {
     'auth/weak-password': 'আরও শক্তিশালী Password ব্যবহার করুন।',
     'auth/too-many-requests': 'অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।',
     'auth/network-request-failed': 'Internet Connection পরীক্ষা করে আবার চেষ্টা করুন।',
-    'auth/unauthorized-domain': 'এই Website Firebase-এ Authorized করা নেই।',
-    'auth/operation-not-allowed': 'এই Sign-In পদ্ধতিটি Firebase-এ চালু নেই।',
+    'auth/unauthorized-domain': 'এই Website Authorized করা নেই।',
+    'auth/operation-not-allowed': 'এই Sign-In পদ্ধতিটি চালু নেই।',
     'auth/popup-closed-by-user': 'Google Sign-In বাতিল করা হয়েছে।',
     'auth/account-exists-with-different-credential': 'এই Email অন্য Sign-In পদ্ধতিতে ব্যবহার করা হয়েছে।',
   };
